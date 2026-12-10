@@ -54,9 +54,20 @@ with tab_notes:
     if not soumissions:
         st.info("Aucune copie enregistrée pour le moment.")
     else:
+        tous_apprenants = lister_tous_les_apprenants()
+        dict_noms = {
+            a["id"]: (a.get("nom_complet") or a.get("nom") or "Sans nom")
+            for a in tous_apprenants
+        }
+
         lignes = []
         for s in soumissions:
-            eleve_nom = s["utilisateurs"]["nom"] if s.get("utilisateurs") else "Inconnu"
+            if s.get("utilisateurs"):
+                eleve_nom = s["utilisateurs"].get("nom_complet") or s["utilisateurs"].get("nom") or "Inconnu"
+            else:
+                uid = s.get("utilisateur_id") or s.get("user_id") or s.get("apprenant_id")
+                eleve_nom = dict_noms.get(uid, f"Inconnu (ID: {uid})")
+
             devoir_titre = s["devoirs"]["titre"] if s.get("devoirs") else "Devoir supprimé"
             lignes.append({
                 "Apprenant": eleve_nom,
