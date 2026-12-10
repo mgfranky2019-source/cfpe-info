@@ -143,7 +143,7 @@ def recuperer_notes_eleve(eleve_id):
     return res.data
 
 def recuperer_toutes_soumissions():
-    res = supabase.table("soumissions").select("*, utilisateurs!soumissions_apprenant_id_fkey(nom, email), devoirs(titre)").order("date_envoi", desc=True).execute()
+    res = supabase.table("soumissions").select("*, utilisateurs!eleve_id(nom, email), devoirs(titre)").order("date_envoi", desc=True).execute()
     return res.data
 
 inscrire_apprenant = inscrire_eleve
